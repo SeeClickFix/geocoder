@@ -1,0 +1,18 @@
+---
+version: 2
+registries:
+  seeclickfix-github:
+    type: git
+    url: https://github.com/
+    username: x-access-token
+    password: ${{ secrets.DEPENDABOT_ACCESS_TOKEN }}
+updates:
+  - package-ecosystem: bundler
+    directory: "/"
+    registries: "*"
+    schedule:
+      interval: daily
+      time: "06:00"
+      timezone: US/Eastern
+    open-pull-requests-limit: 50
+    insecure-external-code-execution: allow
